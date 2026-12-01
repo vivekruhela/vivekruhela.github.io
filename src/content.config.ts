@@ -48,6 +48,9 @@ const blog = defineCollection({
     paper: z.string().optional(),   // file name (without .md) of a work entry this post explains
     aliases: z.array(z.string()).default([]), // old URLs that should forward to this post
     draft: z.boolean().default(false),
+    series: z.string().optional(),  // a key in src/data/series.yaml, e.g. finemap
+    part: z.string().optional(),    // this post's id in that series, e.g. "1.2"
+    glossary: z.boolean().optional(), // hover definitions for key terms; on by default for series posts
   }),
 });
 

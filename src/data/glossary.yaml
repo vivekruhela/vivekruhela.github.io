@@ -1,0 +1,281 @@
+# Glossary for hover definitions in blog posts, and for the page at /blog/glossary/.
+#
+# In a series post (or any post with `glossary: true`), the FIRST time one of a term's `match`
+# phrases appears in the text, it gets a dotted underline and shows this definition on hover,
+# tap or keyboard focus. Headings, links, code, maths, the Contents list, "Concepts in this post"
+# and References are left alone. Set `glossary: false` in a post's frontmatter to turn it off.
+#
+#   match   phrases to look for. All lower case = any case ("ld" would also match "Ld").
+#           Any capital letter = exact case only (use this for acronyms such as LD or PIP).
+#           A plural "s" or "es" is matched automatically.
+#   def     one or two sentences.
+#   quoted  true  = `def` is the source's own wording, word for word (shown in quotation marks).
+#           false = written for this site, in plain words, after the source.
+#   source  where the definition comes from. NHGRI's glossary is a US government work, so it can
+#           be quoted freely; everything else is paraphrased and credited.
+
+- id: allele
+  term: Allele
+  match: ["allele"]
+  def: "An allele is one of two or more versions of DNA sequence (a single base or a segment of bases) at a given genomic location."
+  quoted: true
+  source: { name: "NHGRI Talking Glossary of Genomic and Genetic Terms", url: "https://www.genome.gov/genetics-glossary/Allele" }
+
+- id: genotype
+  term: Genotype
+  match: ["genotype"]
+  def: "A genotype is a scoring of the type of variant present at a given location (i.e., a locus) in the genome."
+  quoted: true
+  source: { name: "NHGRI Talking Glossary of Genomic and Genetic Terms", url: "https://www.genome.gov/genetics-glossary/genotype" }
+
+- id: haplotype
+  term: Haplotype
+  match: ["haplotype"]
+  def: "A haplotype is a physical grouping of genomic variants (or polymorphisms) that tend to be inherited together."
+  quoted: true
+  source: { name: "NHGRI Talking Glossary of Genomic and Genetic Terms", url: "https://www.genome.gov/genetics-glossary/haplotype" }
+
+- id: snp
+  term: Single nucleotide polymorphism (SNP)
+  match: ["single nucleotide polymorphism", "SNP"]
+  def: "A single nucleotide polymorphism (abbreviated SNP, pronounced snip) is a genomic variant at a single base position in the DNA."
+  quoted: true
+  source: { name: "NHGRI Talking Glossary of Genomic and Genetic Terms", url: "https://www.genome.gov/genetics-glossary/Single-Nucleotide-Polymorphisms-SNPs" }
+
+- id: locus
+  term: Locus
+  match: ["locus"]
+  def: "A locus, as related to genomics, is a physical site or location within a genome (such as a gene or another DNA segment of interest)."
+  quoted: true
+  source: { name: "NHGRI Talking Glossary of Genomic and Genetic Terms", url: "https://www.genome.gov/genetics-glossary/Locus" }
+
+- id: phenotype
+  term: Phenotype
+  match: ["phenotype"]
+  def: "Phenotype refers to an individual’s observable traits, such as height, eye color and blood type."
+  quoted: true
+  source: { name: "NHGRI Talking Glossary of Genomic and Genetic Terms", url: "https://www.genome.gov/genetics-glossary/Phenotype" }
+
+- id: heterozygous
+  term: Heterozygous
+  match: ["heterozygous"]
+  def: "Heterozygous, as related to genetics, refers to having inherited different versions (alleles) of a genomic marker from each biological parent."
+  quoted: true
+  source: { name: "NHGRI Talking Glossary of Genomic and Genetic Terms", url: "https://www.genome.gov/genetics-glossary/heterozygous" }
+
+- id: homozygous
+  term: Homozygous
+  match: ["homozygous"]
+  def: "Homozygous, as related to genetics, refers to having inherited the same versions (alleles) of a genomic marker from each biological parent."
+  quoted: true
+  source: { name: "NHGRI Talking Glossary of Genomic and Genetic Terms", url: "https://www.genome.gov/genetics-glossary/homozygous" }
+
+- id: gene-expression
+  term: Gene expression
+  match: ["gene expression"]
+  def: "Gene expression is the process by which the information encoded in a gene is turned into a function."
+  quoted: true
+  source: { name: "NHGRI Talking Glossary of Genomic and Genetic Terms", url: "https://www.genome.gov/genetics-glossary/Gene-Expression" }
+
+- id: methylation
+  term: Methylation
+  match: ["methylation"]
+  def: "Methylation is a chemical modification of DNA and other molecules that may be retained as cells divide to make more cells."
+  quoted: true
+  source: { name: "NHGRI Talking Glossary of Genomic and Genetic Terms", url: "https://www.genome.gov/genetics-glossary/Methylation" }
+
+- id: sex-chromosome
+  term: Sex chromosome
+  match: ["sex chromosome"]
+  def: "A sex chromosome is a type of chromosome involved in sex determination. Humans and most other mammals have two sex chromosomes, X and Y, that in combination determine the sex of an individual."
+  quoted: true
+  source: { name: "NHGRI Talking Glossary of Genomic and Genetic Terms", url: "https://www.genome.gov/genetics-glossary/Sex-Chromosome" }
+
+- id: rna-seq
+  term: RNA-seq (RNA sequencing)
+  match: ["RNA-seq", "RNA sequencing"]
+  def: "RNA-seq, short for RNA sequencing, is a method for sequencing an entire set of RNA molecules."
+  quoted: true
+  source: { name: "NHGRI Talking Glossary of Genomic and Genetic Terms", url: "https://www.genome.gov/genetics-glossary/RNA-seq" }
+
+- id: gwas
+  term: Genome-wide association study (GWAS)
+  match: ["genome-wide association study", "genome-wide association studies", "GWAS"]
+  def: "A study that tests variants across the whole genome, one at a time, for a statistical link with a disease or trait, by comparing people who carry each variant with people who don't."
+  quoted: false
+  source: { name: "NHGRI Talking Glossary of Genomic and Genetic Terms", url: "https://www.genome.gov/genetics-glossary/Genome-Wide-Association-Studies-GWAS" }
+
+- id: ld
+  term: Linkage disequilibrium (LD)
+  match: ["linkage disequilibrium", "LD"]
+  def: "The non-random association of alleles at different positions: alleles of nearby variants are inherited together more often than chance would predict, so knowing one tells you about the others. Usually measured as r² between two variants."
+  quoted: false
+  source: { name: "Slatkin M. Nature Reviews Genetics 9, 477–485 (2008)", url: "https://doi.org/10.1038/nrg2361" }
+
+- id: reference-genome
+  term: Reference genome (genome build)
+  match: ["reference genome", "genome build"]
+  def: "An agreed, standard sequence of the human genome that positions are measured against. It is revised from time to time, and each version, or build (GRCh37/hg19, GRCh38/hg38), gives many variants different coordinates."
+  quoted: false
+  source: { name: "Schneider VA et al. Genome Research 27, 849–864 (2017)", url: "https://doi.org/10.1101/gr.213611.116" }
+
+- id: fine-mapping
+  term: Fine-mapping
+  match: ["fine-mapping", "fine mapping"]
+  def: "Statistical methods that take an associated region and, using the association signal together with the LD between variants, estimate how likely each variant is to be the one that actually causes the association."
+  quoted: false
+  source: { name: "Schaid DJ, Chen W, Larson NB. Nature Reviews Genetics 19, 491–504 (2018)", url: "https://doi.org/10.1038/s41576-018-0016-z" }
+
+- id: pip
+  term: Posterior inclusion probability (PIP)
+  match: ["posterior inclusion probability", "posterior inclusion probabilities", "PIP"]
+  def: "In fine-mapping, the probability, given the data and the model, that a particular variant is one of the causal variants in the region."
+  quoted: false
+  source: { name: "Wang G, Sarkar A, Carbonetto P, Stephens M. JRSS B 82, 1273–1300 (2020)", url: "https://doi.org/10.1111/rssb.12388" }
+
+- id: credible-set
+  term: Credible set
+  match: ["credible set"]
+  def: "The smallest group of variants that together contain a causal variant with a chosen probability, usually 95%. A small set means the data point clearly to a few variants; a large one means they can't tell many apart."
+  quoted: false
+  source: { name: "Maller JB et al. Nature Genetics 44, 1294–1301 (2012)", url: "https://doi.org/10.1038/ng.2435" }
+
+- id: bayes-factor
+  term: Bayes factor
+  match: ["Bayes factor"]
+  def: "The ratio of how probable the data are under one hypothesis to how probable they are under another: here, 'this variant is causal' against 'nothing is'. Large values are evidence for the first."
+  quoted: false
+  source: { name: "Kass RE, Raftery AE. Journal of the American Statistical Association 90, 773–795 (1995)", url: "https://doi.org/10.1080/01621459.1995.10476572" }
+
+- id: susie
+  term: SuSiE (Sum of Single Effects)
+  match: ["SuSiE"]
+  def: "A fine-mapping method that models a region as a sum of a few single effects, each with its own credible set, so it can find several causal variants in one locus."
+  quoted: false
+  source: { name: "Wang G, Sarkar A, Carbonetto P, Stephens M. JRSS B 82, 1273–1300 (2020)", url: "https://doi.org/10.1111/rssb.12388" }
+
+- id: summary-statistics
+  term: Summary statistics
+  match: ["summary statistics"]
+  def: "The per-variant results of an association study (effect size, standard error, p-value or z-score), shared in place of individual people's data."
+  quoted: false
+  source: { name: "Pasaniuc B, Price AL. Nature Reviews Genetics 18, 117–127 (2017)", url: "https://doi.org/10.1038/nrg.2016.142" }
+
+- id: eqtl
+  term: Expression quantitative trait locus (eQTL)
+  match: ["expression quantitative trait locus", "eQTL"]
+  def: "A genetic variant, or the region around it, whose genotype is associated with how much a gene is expressed."
+  quoted: false
+  source: { name: "Albert FW, Kruglyak L. Nature Reviews Genetics 16, 197–212 (2015)", url: "https://doi.org/10.1038/nrg3891" }
+
+- id: reference-panel
+  term: Reference panel
+  match: ["reference panel"]
+  def: "A set of densely genotyped or sequenced, openly shared genomes, such as 1000 Genomes, used to fill in unmeasured variants, estimate LD or place people on an ancestry map."
+  quoted: false
+  source: { name: "Marchini J, Howie B. Nature Reviews Genetics 11, 499–511 (2010)", url: "https://doi.org/10.1038/nrg2796" }
+
+- id: imputation
+  term: Genotype imputation
+  match: ["imputation"]
+  def: "Predicting genotypes at variants that were not measured, by matching each person's measured variants to haplotypes in a reference panel."
+  quoted: false
+  source: { name: "Marchini J, Howie B. Nature Reviews Genetics 11, 499–511 (2010)", url: "https://doi.org/10.1038/nrg2796" }
+
+- id: in-sample-ld
+  term: In-sample LD
+  match: ["in-sample LD"]
+  def: "LD estimated from the same people whose summary statistics are being fine-mapped, rather than borrowed from a reference panel. Fine-mapping from summary data is reliable only when the LD matches."
+  quoted: false
+  source: { name: "Zou Y, Carbonetto P, Wang G, Stephens M. PLoS Genetics 18, e1010299 (2022)", url: "https://doi.org/10.1371/journal.pgen.1010299" }
+
+- id: pca
+  term: Principal component analysis (PCA)
+  match: ["principal component analysis", "PCA"]
+  def: "A method that summarises genome-wide genotypes into a few axes of variation. In genetics the top axes usually trace ancestry, and they are used to spot and correct for population structure."
+  quoted: false
+  source: { name: "Price AL et al. Nature Genetics 38, 904–909 (2006)", url: "https://doi.org/10.1038/ng1847" }
+
+- id: local-ancestry
+  term: Local ancestry
+  match: ["local ancestry"]
+  def: "The ancestry of each stretch of an admixed person's genome, as opposed to their genome-wide average."
+  quoted: false
+  source: { name: "Maples BK et al. American Journal of Human Genetics 93, 278–288 (2013)", url: "https://doi.org/10.1016/j.ajhg.2013.06.020" }
+
+- id: effect-allele
+  term: Effect allele
+  match: ["effect allele"]
+  def: "The allele that a reported effect size refers to. Two studies can only be combined once their effects are aligned to the same allele."
+  quoted: false
+  source: { name: "Winkler TW et al. Nature Protocols 9, 1192–1212 (2014)", url: "https://doi.org/10.1038/nprot.2014.071" }
+
+- id: palindromic
+  term: Palindromic (A/T and C/G) variants
+  match: ["palindromic", "A/T and C/G variants"]
+  def: "Variants whose two alleles are each other's complement, so the same variant read from the opposite strand looks identical. Their strand can only be settled from allele frequencies."
+  quoted: false
+  source: { name: "Hartwig FP et al. International Journal of Epidemiology 45, 1717–1726 (2016)", url: "https://doi.org/10.1093/ije/dyx028" }
+
+- id: vcf
+  term: Variant Call Format (VCF)
+  match: ["Variant Call Format", "VCF"]
+  def: "A standard text format for genetic variants: a header that describes the file, then one line per variant with its position, alleles and each person's genotype."
+  quoted: false
+  source: { name: "Danecek P et al. Bioinformatics 27, 2156–2158 (2011)", url: "https://doi.org/10.1093/bioinformatics/btr330" }
+
+- id: plink
+  term: PLINK
+  match: ["PLINK"]
+  def: "A widely used toolset, and the compact binary file formats that go with it, for storing genotypes and running association and quality-control analyses on whole cohorts."
+  quoted: false
+  source: { name: "Chang CC et al. GigaScience 4, 7 (2015)", url: "https://doi.org/10.1186/s13742-015-0047-8" }
+
+- id: beta-value
+  term: Beta value
+  match: ["beta value"]
+  def: "The share of DNA copies that are methylated at a CpG site, from 0 (none) to 1 (all). Easy to read, but its spread depends on the level, which is awkward for statistics."
+  quoted: false
+  source: { name: "Du P et al. BMC Bioinformatics 11, 587 (2010)", url: "https://doi.org/10.1186/1471-2105-11-587" }
+
+- id: m-value
+  term: M-value
+  match: ["M-value"]
+  def: "The log2 ratio of methylated to unmethylated signal at a CpG site. It carries the same information as the beta value on a scale better suited to statistical tests."
+  quoted: false
+  source: { name: "Du P et al. BMC Bioinformatics 11, 587 (2010)", url: "https://doi.org/10.1186/1471-2105-11-587" }
+
+- id: sample-swap
+  term: Sample swap (mix-up)
+  match: ["sample swap", "sample mix-up"]
+  def: "Data that carry the wrong person's label. Comparing a sample's genotypes or expression with its other data types can detect and often repair it."
+  quoted: false
+  source: { name: "Westra HJ et al. Bioinformatics 27, 2104–2111 (2011)", url: "https://doi.org/10.1093/bioinformatics/btr323" }
+
+- id: colocalization
+  term: Colocalization
+  match: ["colocalization", "colocalisation"]
+  def: "Testing whether two association signals in the same region, for example a GWAS and an eQTL, are likely to come from one shared causal variant rather than two different ones."
+  quoted: false
+  source: { name: "Giambartolomei C et al. PLoS Genetics 10, e1004383 (2014)", url: "https://doi.org/10.1371/journal.pgen.1004383" }
+
+- id: smr
+  term: Summary-data-based Mendelian randomization (SMR)
+  match: ["SMR"]
+  def: "A test, run on GWAS and eQTL summary statistics, of whether a variant's effect on a trait goes through its effect on a gene's expression. Its companion HEIDI test asks whether linkage, not one shared variant, explains the result."
+  quoted: false
+  source: { name: "Zhu Z et al. Nature Genetics 48, 481–487 (2016)", url: "https://doi.org/10.1038/ng.3538" }
+
+- id: twas
+  term: Transcriptome-wide association study (TWAS)
+  match: ["transcriptome-wide association study", "TWAS"]
+  def: "An association study of genes rather than variants: each gene's expression is predicted from genotypes, and the prediction is tested against the trait."
+  quoted: false
+  source: { name: "Gusev A et al. Nature Genetics 48, 245–252 (2016)", url: "https://doi.org/10.1038/ng.3506" }
+
+- id: roh
+  term: Run of homozygosity (ROH)
+  match: ["run of homozygosity", "runs of homozygosity", "ROH"]
+  def: "A long stretch of the genome where both copies are identical because they were inherited from a common ancestor. Their total length reflects how related a person's parents were and the history of their population."
+  quoted: false
+  source: { name: "McQuillan R et al. American Journal of Human Genetics 83, 359–372 (2008)", url: "https://doi.org/10.1016/j.ajhg.2008.08.007" }

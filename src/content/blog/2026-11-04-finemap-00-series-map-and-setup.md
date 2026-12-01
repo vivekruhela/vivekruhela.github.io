@@ -5,6 +5,8 @@ type: method
 summary: "Why the top GWAS hit is often not the cause, what fine-mapping does about it, and the one cohort with a hidden answer key that we'll use for the whole series."
 tags: ["fine-mapping", "GWAS", "eQTL", "statistical genetics", "tutorial"]
 draft: false
+series: finemap
+part: "0"
 ---
 
 [![Code](https://img.shields.io/badge/code-GitHub-181717?logo=github)](https://github.com/vivekruhela/statistical-genetics)
@@ -61,7 +63,7 @@ in a paper, you would be wrong.
 ## What fine-mapping does about it
 
 Fine-mapping asks the second question from the street: knowing the association signal *and* who
-travels with whom, how likely is each variant to be the real cause?
+travels with whom, how likely is each variant to be the real cause?[@1]
 
 The answer is one number per variant, the **posterior inclusion probability (PIP)**, shown in the
 bottom panel. Nineteen suspects shrink to a short list. The blue bars are the **95% credible
@@ -81,7 +83,7 @@ $$
 
 where $\text{BF}_j$, the Bayes factor, says how much better the data are explained if variant
 $j$ is the cause than if nothing is. Post 4.1 builds this up slowly, and post 4.2 handles loci
-with more than one cause.
+with more than one cause.[@2]
 
 Fine-mapping is also where genes come in. If the short list of variants sits inside a stretch of
 DNA that turns a gene up or down, we can start asking whether that gene is the route from DNA to
@@ -115,9 +117,9 @@ The same map as a list, in reading order:
 | 4.1 | Fine-mapping | With one causal variant, how sure can I be which one it is? | 13 Feb 2027 |
 | 4.2 | Fine-mapping | How do I fine-map a locus with several causal variants? | 27 Feb 2027 |
 | 4.3 | Fine-mapping | Can methylation and annotations sharpen the credible sets? | 6 Mar 2027 |
-| 5.1 | Integration | Do the GWAS and eQTL signals share one causal variant? | 13 Mar 2027 |
-| 5.2 | Integration | Does expression of the gene cause the trait, or is it linkage? | 20 Mar 2027 |
-| 5.3 | Integration | Can predicted expression and methylation trace the chain from variant to trait? | 27 Mar 2027 |
+| 5.1 | Integration | Do the GWAS and eQTL signals share one causal variant?[@6] | 13 Mar 2027 |
+| 5.2 | Integration | Does expression of the gene cause the trait, or is it linkage?[@7] | 20 Mar 2027 |
+| 5.3 | Integration | Can predicted expression and methylation trace the chain from variant to trait?[@8] | 27 Mar 2027 |
 | 6 | Capstone | Can the whole pipeline find the causal gene at a new locus? | 10 Apr 2027 |
 | 2.4 | ROH | What is a run of homozygosity, and how do callers compare? | 17 Apr 2027 |
 | 2.5 | ROH | Why does ROH length depend on ancestry, and can ROH burden explain a trait? | 24 Apr 2027 |
@@ -132,8 +134,8 @@ credible set is right, or just looks reasonable. I wanted a dataset where we *ca
 
 So I built one, like a mystery novel where the author hid the answers at the back of the book.
 The people are real: 443 people from Europe and from the Yoruba in Nigeria, with their real
-genomes (from the HGDP and 1000 Genomes projects) and the real activity of their genes in blood
-cells (from the GEUVADIS project). On top of that, I planted clues. At ten places in the genome I
+genomes (from the HGDP and 1000 Genomes projects[@4,5]) and the real activity of their genes in blood
+cells (from the GEUVADIS project[@3]). On top of that, I planted clues. At ten places in the genome I
 chose real variants and made them change a trait, a disease, or the activity of a nearby gene,
 each in a different way. Everything I planted is written down in an answer key, so every method
 in this series can be graded.

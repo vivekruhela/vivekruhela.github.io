@@ -5,6 +5,8 @@ type: method
 summary: "What the files of a genetic study look like, how one person is spread across genotypes, expression, clinical data and methylation, and how to check that the pieces really belong together: IDs, sex and identity checks, genome builds and alleles."
 tags: ["fine-mapping", "data formats", "VCF", "PLINK", "sample QC", "statistical genetics", "tutorial"]
 draft: false
+series: finemap
+part: "1.1"
 ---
 
 [![Code](https://img.shields.io/badge/code-GitHub-181717?logo=github)](https://github.com/vivekruhela/statistical-genetics/tree/main/posts/1.1-meet-the-cohort)
@@ -45,7 +47,7 @@ the least glamorous post of the series, and it decides whether every later post 
 ## Four files, four shapes
 
 Our playground from [post 0](/blog/2026-11-04-finemap-00-series-map-and-setup/) has four kinds of
-data on the same 443 people. Each comes as its own file, and each file has its own shape:
+data on the same 443 people.[@3,4] Each comes as its own file, and each file has its own shape:
 
 <iframe src="/finemap/1.1/four-files.html" title="The shape of the genotype, expression, methylation and clinical files, with one person highlighted in each" width="100%" height="470" style="border:0;" loading="lazy"></iframe>
 
@@ -77,7 +79,7 @@ fine-mapping has to borrow information about the people from somewhere else, the
 What the values *mean* differs too. A genotype is a count, 0, 1 or 2 copies of one allele.
 Expression starts as read counts and is then normalised (post 3.1 is all about that). Methylation
 is a fraction of DNA copies that carry a methyl mark at that site, the **beta value** between 0
-and 1, or its log-ratio, the **M-value**. Clinical columns are whatever the clinic measured, in
+and 1, or its log-ratio, the **M-value**.[@5] Clinical columns are whatever the clinic measured, in
 whatever units it used.
 
 ## Meet one person
@@ -116,7 +118,7 @@ own little cohort:
 | GEUVADIS, as downloaded | `HG00096.1.M_111124_6` | one column per sequencing *library*: person, library number, lab batch |
 
 The GEUVADIS names are the instructive ones. The expression file doesn't describe people, it
-describes *tubes that went into a sequencer*: 660 libraries from 462 people. Many people were
+describes *tubes that went into a sequencer*: 660 libraries from 462 people.[@3] Many people were
 sequenced more than once, so they have several columns, and the build keeps the deepest library
 of each. Then 19 of the 462 have no genotypes in our files, so they are dropped. Only after all that do the 443 expression
 columns line up with 443 genotype columns.
@@ -125,7 +127,7 @@ The build's inventory step reads every file, turns each file's own ID style back
 sample ID, and checks that every file holds exactly the same 443 people. They do. It sounds
 trivial. In real projects it is where weeks disappear: a lab exports `HG00096 ` with a trailing
 space, one batch adds a prefix, a spreadsheet turns an ID into a date (it does this to gene names
-like *MARCH1* so often that a 2016 survey found the error in a fifth of papers with gene lists),
+like *MARCH1* so often that a 2016 survey found the error in a fifth of papers with gene lists[@12]),
 and a "join" silently drops a tenth of your cohort.
 
 One rule saves most of the pain: **join by ID, never by position.** Two files with 443 columns
@@ -158,7 +160,7 @@ On the right, every RNA sample: across, how well it fits the genome it is *label
 best fit to anybody else. A correct label sits below the diagonal line. To see what a mistake
 looks like, I swapped the labels of three pairs of RNA samples before running the check. All six jump out,
 far above the line, and for each one the best-fitting genome is exactly the person it was swapped
-with. In the data as built, no RNA sample fits anybody else better than the person on its label. This is the idea behind tools such as MixupMapper and MBV, which
+with. In the data as built, no RNA sample fits anybody else better than the person on its label. This is the idea behind tools such as MixupMapper[@6] and MBV,[@7] which
 large projects like GTEx run on every sample.
 
 ## Same address, same letter: builds and alleles
@@ -170,7 +172,7 @@ counting.
 **Where.** A position like `chr5:96,900,000` only means something within one version, or
 *build*, of the human reference genome. The same variant sits at different coordinates in GRCh37
 (also called hg19, still used by many older studies and resources) and GRCh38 (hg38, which our
-playground uses). Merging files from different builds doesn't fail loudly; it matches the wrong
+playground uses).[@8] Merging files from different builds doesn't fail loudly; it matches the wrong
 variants, or almost none. Even the chromosome's name varies: our `.pvar` and VCF files call
 chromosome 5 `5`, while our variant IDs say `chr5`. Check the build of every file you download, and convert ("lift
 over") when they differ.
@@ -186,7 +188,7 @@ DNA has two strands, too, and a file can report the allele on the opposite one: 
 is a T on the other, C pairs with G. Most of the time that is easy to spot, because A/G on one
 strand is T/C on the other, which cannot be confused with the original. But for **A/T and C/G
 variants**, the other strand looks exactly like the other allele. Only the allele frequency can
-tell you which way round they are, and only if it is not close to 50%.
+tell you which way round they are, and only if it is not close to 50%.[@9,10]
 
 To show this, I took the European GWAS at locus L01 and rewrote it the way another group might
 have: every third variant reported for the other allele, every fourth on the other strand. Then I
@@ -293,7 +295,7 @@ A few things to try:
 <details>
 <summary><strong>For the curious</strong>: the formats in a little more detail</summary>
 
-**VCF.** The Variant Call Format is the common language of sequencing: a header of `##` lines that
+**VCF.** The Variant Call Format[@1] is the common language of sequencing: a header of `##` lines that
 describe everything (the reference genome, the meaning of each field), then one line per variant
 with its chromosome, position, ID, REF and ALT alleles, quality and filters, and then one column
 per person. A person's entry is something like `0|1`: allele 0 (REF) on one chromosome copy and
@@ -301,7 +303,7 @@ allele 1 (ALT) on the other, with `|` meaning the two copies are phased and `/` 
 not. VCFs are text, so they are readable and large; `.vcf.gz` files compressed with bgzip and
 indexed (`.tbi` or `.csi`) let tools jump to a region. BCF is the binary version.
 
-**PLINK.** PLINK 1 uses a trio of files: `.bed` (genotypes packed two bits each), `.bim` (variants)
+**PLINK.**[@2] PLINK 1 uses a trio of files: `.bed` (genotypes packed two bits each), `.bim` (variants)
 and `.fam` (people, with family, father, mother, sex and phenotype columns). PLINK 2 uses `.pgen`,
 `.pvar` and `.psam`, which also store dosages and multi-allelic variants. They are fast and small,
 which is why most association software reads them. Watch the allele PLINK counts: `--export A`
@@ -309,7 +311,7 @@ and `A-transpose` count a chosen allele (written in the `COUNTED` column), and P
 counted the *minor* allele, which can differ from one dataset to the next.
 
 **Expression.** Gene-by-person matrices of counts, plus a gene annotation (Ensembl IDs, names,
-positions). GEUVADIS uses versioned Ensembl IDs like `ENSG00000164308.12`; our files drop the
+positions).[@11] GEUVADIS uses versioned Ensembl IDs like `ENSG00000164308.12`; our files drop the
 version (`.12`), because versions change between annotation releases while the gene stays the
 same. Post 3.1 covers normalisation.
 
