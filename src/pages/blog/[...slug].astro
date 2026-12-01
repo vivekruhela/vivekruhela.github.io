@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Nav from '../../components/Nav.astro';
 import Views from '../../components/Views.astro';
+import SeriesNav from '../../components/SeriesNav.astro';
 import { getPosts, getWork, POST_TYPES, KINDS, fmtDate, site as loadSite } from '../../lib/content';
 
 export async function getStaticPaths() {
@@ -27,6 +28,7 @@ const words = (post.body ?? '').split(/\s+/).length;
       <div class="eyebrow">{POST_TYPES[post.data.type]} · {fmtDate(post.data.date)} · {Math.max(1, Math.round(words / 220))} min read<Views path={`/blog/${post.id}/`} prefix=" · " /></div>
       <h1>{post.data.title}</h1>
       <p class="lede">{post.data.summary}</p>
+      <SeriesNav post={post} place="top" />
     </header>
     {paper && (
       <a class="paperref" href={paper.link ?? `/?w=${paper.id}#work`} target={paper.link ? '_blank' : undefined} rel="noopener" style={`--c:var(${KINDS[paper.kind].c})`}>
@@ -36,6 +38,8 @@ const words = (post.body ?? '').split(/\s+/).length;
     )}
     <div class="prose"><Content /></div>
     {post.data.tags.length > 0 && <div class="chips" style="margin-top:40px">{post.data.tags.map((t) => <span class="chip">{t}</span>)}</div>}
+    <SeriesNav post={post} place="bottom" />
   </article>
 </main>
+<script src="../../scripts/popovers.js"></script>
 </Base>

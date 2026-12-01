@@ -9,9 +9,12 @@ tags: ["Alzheimer's", "eQTL"]
 # paper: 2025-06-16-a-comprehensive-targeted-panel-of-295-genes-in-m   # optional: links a work entry
 # aliases: ["old/url/path"]   # optional: old addresses that should forward here
 draft: true         # set to false (or delete) to publish
+# series: finemap     # optional: part of a series in src/data/series.yaml (adds previous/next links)
+# part: "1.2"         # this post's id in that series
 ---
 
 Write in Markdown. **Bold**, *italic*, [links](https://example.org), lists, tables and code blocks all work.
+Cite a paper from the References list at the end like this.[@1]
 
 ## A section heading
 
@@ -20,3 +23,7 @@ Put images next to this file and reference them like this:
 ![Figure 1: what it shows](./figure-1.png)
 
 > Quotes render as pull quotes.
+
+## References
+
+1. Author A et al. Title of the paper. *Journal* 1, 1–10 (2026). [doi:10.0000/example](https://doi.org/10.0000/example)

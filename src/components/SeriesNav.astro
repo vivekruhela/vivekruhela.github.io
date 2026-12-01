@@ -1,0 +1,29 @@
+---
+// Series links for a post. place="top": one quiet line under the title.
+// place="bottom": previous / next cards at the end of the post.
+// Unpublished posts are never linked; the next planned one is named as "coming next" instead.
+import { seriesNav } from '../lib/series';
+interface Props { post: any; place: 'top' | 'bottom' }
+const { post, place } = Astro.props;
+const s = await seriesNav(post);
+---
+{s && place === 'top' && (
+  <p class="series-line">
+    Part of <b>{s.title}</b>, post {s.position} of {s.total}
+    {s.map && <> · <a href={s.map}>series map</a></>}
+    {s.prev && <> · <a href={s.prev.href} aria-label={`Previous: ${s.prev.label}`}>← post {s.prev.id}</a></>}
+    {s.next && <> · <a href={s.next.href} aria-label={`Next: ${s.next.label}`}>post {s.next.id} →</a></>}
+  </p>
+)}
+{s && place === 'bottom' && (s.prev || s.next || s.upcoming) && (
+  <nav class="series-nav" aria-label={`More in ${s.title}`}>
+    {s.prev ? (
+      <a class="sn prev" href={s.prev.href} rel="prev"><span class="k">← Previous</span><b>{s.prev.label}</b></a>
+    ) : <span />}
+    {s.next ? (
+      <a class="sn next" href={s.next.href} rel="next"><span class="k">Next →</span><b>{s.next.label}</b></a>
+    ) : s.upcoming ? (
+      <div class="sn next soon"><span class="k">Coming next</span><b>{s.upcoming}</b></div>
+    ) : <span />}
+  </nav>
+)}

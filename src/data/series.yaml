@@ -1,0 +1,36 @@
+# Blog series, in reading order.
+#
+# A post joins a series with two lines of frontmatter:
+#   series: finemap
+#   part: "1.2"
+# The previous/next links at the bottom of every post in the series come from this list:
+# they skip parts that are not published yet, so a planned post never gets a broken link.
+# To add a part, add a line here; it shows as "coming next" until its post is published.
+#
+#   id     what the post calls itself ("Post 1.2")
+#   short  a few words for the previous/next links ("Post 1.2, genotype QC")
+
+finemap:
+  title: Statistical fine-mapping
+  map: /blog/2026-11-04-finemap-00-series-map-and-setup/#where-we-are-going
+  parts:
+    - { id: "0",   short: "the series map" }
+    - { id: "R",   short: "reference panels" }
+    - { id: "1.1", short: "meet the cohort" }
+    - { id: "1.2", short: "genotype QC" }
+    - { id: "1.3", short: "population structure" }
+    - { id: "2.1", short: "your first GWAS" }
+    - { id: "2.2", short: "why the top SNP may not be causal" }
+    - { id: "2.3", short: "from hits to loci" }
+    - { id: "3.1", short: "from RNA-seq to a matrix" }
+    - { id: "3.2", short: "differential expression" }
+    - { id: "3.3", short: "eQTL mapping" }
+    - { id: "4.1", short: "Bayes factors and credible sets" }
+    - { id: "4.2", short: "SuSiE" }
+    - { id: "4.3", short: "functional priors" }
+    - { id: "5.1", short: "colocalization" }
+    - { id: "5.2", short: "SMR and HEIDI" }
+    - { id: "5.3", short: "TWAS and methylation" }
+    - { id: "6",   short: "the capstone" }
+    - { id: "2.4", short: "finding runs of homozygosity" }
+    - { id: "2.5", short: "ROH and ancestry" }

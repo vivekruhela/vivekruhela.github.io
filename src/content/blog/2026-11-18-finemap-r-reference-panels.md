@@ -6,6 +6,8 @@ summary: "What a reference panel is, the five jobs it does, and what happens whe
 tags: ["fine-mapping", "reference panels", "LD", "imputation", "statistical genetics", "tutorial"]
 aliases: ["/blog/2026-11-21-finemap-r-reference-panels/"]
 draft: false
+series: finemap
+part: "R"
 ---
 
 [![Code](https://img.shields.io/badge/code-GitHub-181717?logo=github)](https://github.com/vivekruhela/statistical-genetics/tree/main/posts/R-reference-panels)
@@ -44,9 +46,9 @@ starts, because every later post leans on a reference panel somewhere.
 
 A reference panel is a group of people whose genomes were read completely and carefully, and then
 shared so that anyone can use them. The best known are the **1000 Genomes Project** (about 2,500
-people from 26 populations, later sequenced again at high depth), the **Human Genome Diversity
-Project** (HGDP, about 900 people from 54 populations), and the combined, cleaned-up release of the
-two that gnomAD made, which is what our own playground is built from.
+people from 26 populations,[@1] later sequenced again at high depth[@2]), the **Human Genome Diversity
+Project** (HGDP, about 900 people from 54 populations[@3]), and the combined, cleaned-up release of the
+two that gnomAD made,[@4] which is what our own playground is built from.
 
 Most studies don't read whole genomes. They use a cheap genotyping chip that measures a few hundred
 thousand positions, or they only have *summary statistics*: one line per variant from somebody
@@ -61,8 +63,8 @@ same combinations, as your own people do.
 | **Ancestry map (PCA)** | a fixed map of world ancestry to place your people on | post 1.3 |
 | **Imputation** | the variants your chip didn't measure, filled in from haplotypes in the panel | below, and post 1.2 |
 | **LD for summary statistics** | how variants travel together, when you have z-scores but no people | below, and posts 2.2, 4.1 to 5.2 |
-| **Local ancestry** | which ancestry each stretch of an admixed genome came from | post 2.5 |
-| **QTL lookups** | what a variant does to genes or methylation, from studies like GTEx or eQTLGen | posts 3.3, 5.1 to 5.3 |
+| **Local ancestry** | which ancestry each stretch of an admixed genome came from[@18] | post 2.5 |
+| **QTL lookups** | what a variant does to genes or methylation, from studies like GTEx[@14] or eQTLGen[@15] | posts 3.3, 5.1 to 5.3 |
 
 The last one is a reference panel in a looser sense: you borrow *results* rather than genomes. But
 the same three questions apply, as we'll see.
@@ -94,7 +96,7 @@ and the trouble starts when you use it to navigate somewhere else.
 ## Job one in action: filling in the blanks
 
 Let's pretend our 443 people were typed on a chip. At each of the ten loci I kept only one in every
-ten common variants, threw the other nine away, and asked a standard imputation program (Beagle) to
+ten common variants, threw the other nine away, and asked a standard imputation program (Beagle[@7]) to
 fill them back in. It does this by matching each person's chip variants to stretches of haplotypes
 in the panel and copying in what those stretches carry. I tried three panels, all made of people who
 are *not* in our cohort: about 260 Europeans, the same number of Africans, and the two together. Then I compared the
@@ -119,7 +121,7 @@ fewer panel haplotypes carry them: for Europeans with the matched panel, variant
 frequency come back with an r² of only 0.64. And the combined panel does as well as the matched
 one, almost exactly (the two average r² values differ by about 0.01): a good
 imputation program picks the haplotypes that fit each person, so adding more people rarely hurts.
-That is why the big modern panels, like TOPMed, mix many ancestries on purpose. Hold on to that
+That is why the big modern panels, like TOPMed,[@5] mix many ancestries on purpose. Hold on to that
 thought, because the next job behaves differently.
 
 ## Job two in action: LD for fine-mapping
@@ -130,7 +132,7 @@ the time you only have a GWAS's summary statistics, and you borrow the LD from a
 then assumes the panel's LD is the LD of the GWAS people. If it isn't, it tries to explain the
 mismatch, and the only tool it has is more causal variants.
 
-So let's take our European GWAS (10,000 people) and fine-map the same z-scores with SuSiE (post
+So let's take our European GWAS (10,000 people) and fine-map the same z-scores with SuSiE[@8] (post
 4.2 explains how SuSiE works; here it is a black box) and LD from five sources:
 
 - **the GWAS people themselves** (in-sample LD): the ideal, and rarely shared;
@@ -174,7 +176,7 @@ without converging.
 And look at the last row: perfect in-sample LD, with just one variant whose alleles were swapped
 in the summary statistics. That single bookkeeping error breaks *every* locus: not one of the nine
 real causes is found, and 37 false credible sets take their place. This is why fine-mapping papers
-ask for in-sample LD, and why the stronger your GWAS, the more an imperfect panel hurts: tiny LD
+ask for in-sample LD,[@9,10] and why the stronger your GWAS, the more an imperfect panel hurts: tiny LD
 errors don't matter for z = 3, but at z = 31 they invent nine signals.
 
 ## How to tell when a panel doesn't fit
@@ -197,7 +199,7 @@ explain: 0 means a perfect fit, and anything above about 0.1 is a warning. In ou
 LD gives an *s* of essentially 0 at every locus. The European panel ranges from 0.06 to 0.21, and
 the two loci where it went most wrong, L04 and L05, are exactly the two above 0.2. The small and
 African panels sit between 0.3 and 0.7. The susieR package
-calls these tools `estimate_s_rss` and `kriging_rss`, and DENTIST is a stand-alone tool built on
+calls these tools `estimate_s_rss` and `kriging_rss`,[@8] and DENTIST[@11] is a stand-alone tool built on
 the same idea. Flagged variants are worth a look: often they are allele flips, strand problems or
 low-quality variants, and removing them helps. A high *s* across the board means the panel itself
 is the wrong one, and no amount of cleaning fixes that.
@@ -302,14 +304,14 @@ the allele frequency can tell you which way round they are; many pipelines simpl
 | 1000 Genomes 30x (NYGC) | 3,202, including 602 trios | same 26 populations | GRCh38 | open download | imputation, LD, phasing |
 | HGDP | 929 | 54 populations | GRCh38 | open download | diversity, PCA, local ancestry |
 | HGDP + 1000 Genomes (gnomAD) | about 4,100 | about 80 populations | GRCh38 | open download | PCA, local ancestry; this series |
-| gnomAD v4 | about 807,000 (76,000 genomes) | many ancestries | GRCh38 | allele frequencies only | frequency lookups |
+| gnomAD v4[@13] | about 807,000 (76,000 genomes) | many ancestries | GRCh38 | allele frequencies only | frequency lookups |
 | TOPMed | about 97,000 (r2) to 133,000 (r3) | many ancestries | GRCh38 | through the imputation server only | imputation |
-| HRC | 32,470 | mostly European | GRCh37 | imputation servers; EGA with approval | imputation |
-| UK Biobank / Pan-UKB LD | LD matrices only | European; six groups in Pan-UKB | GRCh37 | open download | LD for summary statistics |
+| HRC[@6] | 32,470 | mostly European | GRCh37 | imputation servers; EGA with approval | imputation |
+| UK Biobank / Pan-UKB LD[@12,19] | LD matrices only | European; six groups in Pan-UKB | GRCh37 | open download | LD for summary statistics |
 | GTEx v8 | 838 donors, 49 tissues | about 85% European | GRCh38 | results open; genotypes by application | eQTL lookups |
 | eQTLGen (phase 1) | 31,684 | mostly European, blood | GRCh37 | results open | blood eQTL lookups |
-| eQTL Catalogue | dozens of studies | mixed, reprocessed uniformly | GRCh38 | results open | eQTL lookups, colocalization |
-| GoDMC | about 30,000 | European, blood | GRCh37 | results open | methylation QTL lookups |
+| eQTL Catalogue[@16] | dozens of studies | mixed, reprocessed uniformly | GRCh38 | results open | eQTL lookups, colocalization |
+| GoDMC[@17] | about 30,000 | European, blood | GRCh37 | results open | methylation QTL lookups |
 
 **How our panels were built.** The European and African "panels" in this post are real people from
 the HGDP + 1000 Genomes release who are not in our cohort: the same people step 9 uses as templates

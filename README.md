@@ -71,6 +71,20 @@ Copy `src/content/blog/_template.md` to something like `2026-11-02-my-idea.md`. 
 Set `paper:` to a work file name (without `.md`) to link the post to that paper. Images go next to the
 post file. The three newest posts show on the home page, and all of them at `/blog/`.
 
+**Series.** Add `series: finemap` and `part: "1.2"` to a post's frontmatter. The post then gets a
+"post 4 of 20" line under its title and previous/next cards at the end. The order and the short
+labels ("Post 1.2, genotype QC") live in `src/data/series.yaml`. Unpublished parts are skipped, so
+there are no broken links; the next planned one shows as "Coming next" until it is out.
+
+**Citations.** Write `[@3]`, `[@1,4]` or `[@2-5]` in the text. Each number becomes a superscript link
+to item 3 of the post's `## References` list (a plain numbered list), and hovering, tapping or
+tabbing to it shows the reference. A number with no matching reference stops the build.
+
+**Glossary.** In series posts (or with `glossary: true`), the first mention of each term in
+`src/data/glossary.yaml` gets a dotted underline and a hover/tap definition with its source; all
+terms are listed at `/blog/glossary/`. Add terms to the YAML file (its header explains the format).
+Turn it off for one post with `glossary: false`.
+
 ### Add a career chapter
 
 ```markdown

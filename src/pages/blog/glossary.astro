@@ -1,0 +1,33 @@
+---
+// Every term in src/data/glossary.yaml. Glossary terms in posts link here (/blog/glossary/#id).
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import { site as loadSite } from '../../lib/content';
+import { glossaryEntries } from '../../lib/rehype-popovers.mjs';
+const site = loadSite();
+const terms = (glossaryEntries() as any[]).sort((a, b) => a.term.localeCompare(b.term));
+---
+<Base title={`Glossary · ${site.name}`} description="Short definitions, with sources, of the terms used in the notebook posts.">
+<Nav />
+<main class="wrap">
+  <article class="article">
+    <header>
+      <a class="back" href="/blog/">← Notebook</a>
+      <div class="eyebrow">Glossary · {terms.length} terms</div>
+      <h1>Glossary</h1>
+      <p class="lede">The terms that come up across the notebook, each with a short definition and where it comes from. In a post, hover over or tap an underlined term to see its entry without leaving the page.</p>
+    </header>
+    <dl class="gloss">
+      {terms.map((g) => (
+        <div id={g.id}>
+          <dt>{g.term}</dt>
+          <dd>
+            {g.quoted ? `“${g.def}”` : g.def}
+            <div class="src">{g.quoted ? 'Definition from ' : 'Adapted from '}<a href={g.source.url} target="_blank" rel="noopener">{g.source.name}</a></div>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </article>
+</main>
+</Base>
