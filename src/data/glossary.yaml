@@ -279,3 +279,66 @@
   def: "A long stretch of the genome where both copies are identical because they were inherited from a common ancestor. Their total length reflects how related a person's parents were and the history of their population."
   quoted: false
   source: { name: "McQuillan R et al. American Journal of Human Genetics 83, 359–372 (2008)", url: "https://doi.org/10.1016/j.ajhg.2008.08.007" }
+
+- id: genotyping-array
+  term: Genotyping array
+  match: ["genotyping array"]
+  def: "A chip with probes for hundreds of thousands of chosen variants. DNA washed over it lights two dyes, one per allele, and the brightness of each sets the genotype."
+  quoted: false
+  source: { name: "Anderson CA et al. Nature Protocols 5, 1564-1573 (2010)", url: "https://doi.org/10.1038/nprot.2010.116" }
+
+- id: call-rate
+  term: Call rate
+  match: ["call rate"]
+  def: "The share of genotypes that were successfully called, for one person across all variants or for one variant across all people. One minus the call rate is the missingness."
+  quoted: false
+  source: { name: "Anderson CA et al. Nature Protocols 5, 1564-1573 (2010)", url: "https://doi.org/10.1038/nprot.2010.116" }
+
+- id: missingness
+  term: Missingness
+  match: ["missingness"]
+  def: "The share of genotypes that failed to be called, for a person or a variant; the opposite of the call rate."
+  quoted: false
+  source: { name: "Anderson CA et al. Nature Protocols 5, 1564-1573 (2010)", url: "https://doi.org/10.1038/nprot.2010.116" }
+
+- id: heterozygosity
+  term: Heterozygosity
+  match: ["heterozygosity"]
+  def: "The share of a person's genotypes that are heterozygous. Unusually high values suggest a contaminated DNA sample; unusually low values suggest related parents or a population bottleneck."
+  quoted: false
+  source: { name: "Anderson CA et al. Nature Protocols 5, 1564-1573 (2010)", url: "https://doi.org/10.1038/nprot.2010.116" }
+
+- id: hwe
+  term: Hardy-Weinberg equilibrium (HWE)
+  match: ["Hardy-Weinberg equilibrium", "HWE"]
+  def: "The genotype counts expected from allele frequencies when people pair at random: with allele frequency p, a share p² carry two copies, 2p(1-p) one copy, and (1-p)² none. Large departures in controls often point to a badly measured variant."
+  quoted: false
+  source: { name: "Wigginton JE, Cutler DJ, Abecasis GR. American Journal of Human Genetics 76, 887-893 (2005)", url: "https://doi.org/10.1086/429864" }
+
+- id: wahlund-effect
+  term: Wahlund effect
+  match: ["Wahlund effect"]
+  def: "The shortfall of heterozygotes, compared with Hardy-Weinberg expectations, that appears when people from populations with different allele frequencies are analysed as one group."
+  quoted: false
+  source: { name: "Wahlund S. Hereditas 11, 65-106 (1928)", url: "https://doi.org/10.1111/j.1601-5223.1928.tb02483.x" }
+
+- id: inbreeding-f
+  term: Inbreeding coefficient F (sex check)
+  match: ["inbreeding coefficient F"]
+  def: "How far a person's heterozygous calls fall short of what allele frequencies predict: about 0 when there are as many as expected, 1 when there are none. On chromosome X it separates men (near 1) from women (near 0)."
+  quoted: false
+  source: { name: "Purcell S et al. American Journal of Human Genetics 81, 559-575 (2007)", url: "https://doi.org/10.1086/519795" }
+
+- id: batch-effect
+  term: Batch effect
+  match: ["batch effect"]
+  def: "A technical difference between samples processed at different times, places or on different plates. When batches line up with cases and controls, it can look like a real association."
+  quoted: false
+  source: { name: "Clayton DG et al. Nature Genetics 37, 1243-1246 (2005)", url: "https://doi.org/10.1038/ng1653" }
+
+- id: maf
+  term: Minor allele frequency (MAF)
+  match: ["minor allele frequency", "MAF"]
+  def: "The frequency of a variant's less common allele in a population. Variants with very low MAF carry little information for association in a small study."
+  quoted: false
+  source: { name: "Anderson CA et al. Nature Protocols 5, 1564-1573 (2010)", url: "https://doi.org/10.1038/nprot.2010.116" }
