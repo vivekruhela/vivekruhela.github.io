@@ -99,30 +99,30 @@ question that post answers. On a phone, swipe the map sideways to see all of it.
 
 <iframe src="/finemap/00/series-map.html" title="Series map: 20 posts in six parts" width="100%" height="490" style="border:0;" loading="lazy"></iframe>
 
-The same map as a list, in reading order:
+The same map as a list, in reading order. The number of each published post links to it:
 
 | Post | Part | Question | Planned |
 |---|---|---|---|
-| 0 | Setup | What is fine-mapping for, and how do I set up the code and data? | 4 Nov 2026 |
-| R | Setup | Which reference panel should I use for PCA, imputation, LD or eQTL lookups? | 18 Nov 2026 |
-| 1.1 | Data | What files and formats describe one person across genotypes, expression, clinical data and methylation? | 28 Nov 2026 |
-| 1.2 | Data | Which variants and people should I remove, and why? | 5 Dec 2026 |
-| 1.3 | Data | How does ancestry confound association, and how do I correct for it? | 12 Dec 2026 |
-| 2.1 | GWAS | How do I test every variant for a trait and read a Manhattan plot? | 19 Dec 2026 |
-| 2.2 | GWAS | Why does one causal variant light up a whole tower of hits? | 26 Dec 2026 |
-| 2.3 | GWAS | How do I turn significant variants into independent loci? | 9 Jan 2027 |
-| 3.1 | Expression | How do raw counts become a matrix I can test? | 16 Jan 2027 |
-| 3.2 | Expression | Which genes differ between cases and controls, and does that make them causal? | 23 Jan 2027 |
-| 3.3 | Expression | Which variants change a gene's expression? | 6 Feb 2027 |
-| 4.1 | Fine-mapping | With one causal variant, how sure can I be which one it is? | 13 Feb 2027 |
-| 4.2 | Fine-mapping | How do I fine-map a locus with several causal variants? | 27 Feb 2027 |
-| 4.3 | Fine-mapping | Can methylation and annotations sharpen the credible sets? | 6 Mar 2027 |
-| 5.1 | Integration | Do the GWAS and eQTL signals share one causal variant?[@6] | 13 Mar 2027 |
-| 5.2 | Integration | Does expression of the gene cause the trait, or is it linkage?[@7] | 20 Mar 2027 |
-| 5.3 | Integration | Can predicted expression and methylation trace the chain from variant to trait?[@8] | 27 Mar 2027 |
-| 6 | Capstone | Can the whole pipeline find the causal gene at a new locus? | 10 Apr 2027 |
-| 2.4 | ROH | What is a run of homozygosity, and how do callers compare? | 17 Apr 2027 |
-| 2.5 | ROH | Why does ROH length depend on ancestry, and can ROH burden explain a trait? | 24 Apr 2027 |
+| [0](series:finemap/0) | Setup | What is fine-mapping for, and how do I set up the code and data? | 4 Nov 2026 |
+| [R](series:finemap/R) | Setup | Which reference panel should I use for PCA, imputation, LD or eQTL lookups? | 18 Nov 2026 |
+| [1.1](series:finemap/1.1) | Data | What files and formats describe one person across genotypes, expression, clinical data and methylation? | 28 Nov 2026 |
+| [1.2](series:finemap/1.2) | Data | Which variants and people should I remove, and why? | 5 Dec 2026 |
+| [1.3](series:finemap/1.3) | Data | How does ancestry confound association, and how do I correct for it? | 12 Dec 2026 |
+| [2.1](series:finemap/2.1) | GWAS | How do I test every variant for a trait and read a Manhattan plot? | 19 Dec 2026 |
+| [2.2](series:finemap/2.2) | GWAS | Why does one causal variant light up a whole tower of hits? | 26 Dec 2026 |
+| [2.3](series:finemap/2.3) | GWAS | How do I turn significant variants into independent loci? | 9 Jan 2027 |
+| [3.1](series:finemap/3.1) | Expression | How do raw counts become a matrix I can test? | 16 Jan 2027 |
+| [3.2](series:finemap/3.2) | Expression | Which genes differ between cases and controls, and does that make them causal? | 23 Jan 2027 |
+| [3.3](series:finemap/3.3) | Expression | Which variants change a gene's expression? | 6 Feb 2027 |
+| [4.1](series:finemap/4.1) | Fine-mapping | With one causal variant, how sure can I be which one it is? | 13 Feb 2027 |
+| [4.2](series:finemap/4.2) | Fine-mapping | How do I fine-map a locus with several causal variants? | 27 Feb 2027 |
+| [4.3](series:finemap/4.3) | Fine-mapping | Can methylation and annotations sharpen the credible sets? | 6 Mar 2027 |
+| [5.1](series:finemap/5.1) | Integration | Do the GWAS and eQTL signals share one causal variant?[@6] | 13 Mar 2027 |
+| [5.2](series:finemap/5.2) | Integration | Does expression of the gene cause the trait, or is it linkage?[@7] | 20 Mar 2027 |
+| [5.3](series:finemap/5.3) | Integration | Can predicted expression and methylation trace the chain from variant to trait?[@8] | 27 Mar 2027 |
+| [6](series:finemap/6) | Capstone | Can the whole pipeline find the causal gene at a new locus? | 10 Apr 2027 |
+| [2.4](series:finemap/2.4) | ROH | What is a run of homozygosity, and how do callers compare? | 17 Apr 2027 |
+| [2.5](series:finemap/2.5) | ROH | Why does ROH length depend on ancestry, and can ROH burden explain a trait? | 24 Apr 2027 |
 
 The two posts on runs of homozygosity branch off the GWAS lane and come last.
 
