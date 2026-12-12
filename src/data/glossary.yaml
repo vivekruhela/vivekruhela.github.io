@@ -342,3 +342,59 @@
   def: "The frequency of a variant's less common allele in a population. Variants with very low MAF carry little information for association in a small study."
   quoted: false
   source: { name: "Anderson CA et al. Nature Protocols 5, 1564-1573 (2010)", url: "https://doi.org/10.1038/nprot.2010.116" }
+
+- id: population-structure
+  term: Population structure
+  match: ["population structure"]
+  def: "Differences in allele frequencies between groups of people within a study, usually because of different ancestry. When the trait also differs between those groups, it can create false associations."
+  quoted: false
+  source: { name: "Price AL et al. Nature Genetics 38, 904–909 (2006)", url: "https://doi.org/10.1038/ng1847" }
+
+- id: fst
+  term: Fst
+  match: ["Fst"]
+  def: "The share of the variation in allele frequencies that lies between populations rather than within them. Zero means two populations are genetically the same; human populations are mostly well under 0.15."
+  quoted: false
+  source: { name: "Bhatia G et al. Genome Research 23, 1514–1521 (2013)", url: "https://doi.org/10.1101/gr.154831.113" }
+
+- id: kinship
+  term: Kinship coefficient
+  match: ["kinship coefficient"]
+  def: "The chance that an allele picked at random from one person and one from another are copies of the same allele inherited from a recent common ancestor: 0.25 for parent and child or full siblings, 0.125 for second-degree relatives."
+  quoted: false
+  source: { name: "Manichaikul A et al. Bioinformatics 26, 2867–2873 (2010)", url: "https://doi.org/10.1093/bioinformatics/btq559" }
+
+- id: king
+  term: KING-robust kinship
+  match: ["KING-robust", "KING"]
+  def: "A kinship estimate built from two counts for each pair of people, the variants where both are heterozygous and those where they are opposite homozygotes. It needs no allele frequencies, so shared ancestry does not make strangers look related."
+  quoted: false
+  source: { name: "Manichaikul A et al. Bioinformatics 26, 2867–2873 (2010)", url: "https://doi.org/10.1093/bioinformatics/btq559" }
+
+- id: grm
+  term: Genetic relationship matrix (GRM)
+  match: ["genetic relationship matrix", "GRM"]
+  def: "The average genotype similarity between every pair of people, with each variant standardised by its allele frequency. It estimates relatedness well within one population but is thrown off by mixed ancestry."
+  quoted: false
+  source: { name: "Yang J et al. Nature Genetics 46, 100–106 (2014)", url: "https://doi.org/10.1038/ng.2876" }
+
+- id: genomic-inflation
+  term: Genomic inflation factor (lambda)
+  match: ["genomic inflation factor"]
+  def: "The median test statistic of a genome-wide scan divided by the median expected if nothing were associated. Close to 1 in a clean scan; population structure pushes it up."
+  quoted: false
+  source: { name: "Devlin B, Roeder K. Biometrics 55, 997–1004 (1999)", url: "https://doi.org/10.1111/j.0006-341X.1999.00997.x" }
+
+- id: genomic-control
+  term: Genomic control
+  match: ["genomic control"]
+  def: "An old correction for population structure: divide every test statistic in a scan by the genomic inflation factor, so that the median comes out right."
+  quoted: false
+  source: { name: "Devlin B, Roeder K. Biometrics 55, 997–1004 (1999)", url: "https://doi.org/10.1111/j.0006-341X.1999.00997.x" }
+
+- id: mixed-model
+  term: Linear mixed model
+  match: ["linear mixed model"]
+  def: "An association model that uses the relationship matrix between everyone in a study to account for how similar their traits should be because of shared ancestry and family."
+  quoted: false
+  source: { name: "Yang J et al. Nature Genetics 46, 100–106 (2014)", url: "https://doi.org/10.1038/ng.2876" }
