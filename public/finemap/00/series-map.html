@@ -35,6 +35,25 @@ function paint() {
 // on a narrow screen keep the map at full size and let it scroll sideways
 if (window.innerWidth < 720) { document.body.style.overflowX = 'auto'; document.body.style.margin = '0'; Plotly.relayout(gd, {width: 720}); }
 paint();
+// Fill in every post that is out now, from the list the site rebuilds on each deploy (src/pages/series.json.ts),
+// so a newly published post gets a filled, clickable circle without regenerating this file.
+var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+fetch('/series.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (all) {
+  var pub = all && all.finemap;
+  if (!pub) return;
+  for (var k = 1; k < gd.data.length; k++) {
+    var t = gd.data[k];
+    var urls = t.text.map(function (id) { return pub[id] ? pub[id].url : ''; });
+    var hover = t.hovertext.map(function (h, j) {
+      var p = pub[t.text[j]];
+      if (!p || h.indexOf('Coming ') < 0) return h;
+      var d = p.date.split('-');
+      return h.replace(/Coming [^<]*/, 'Published ' + d[2] + ' ' + MONTHS[+d[1] - 1] + ' ' + d[0]) + '<br><i>Click to open</i>';
+    });
+    Plotly.restyle(gd, {customdata: [urls], hovertext: [hover]}, [k]);
+  }
+  paint();
+}).catch(function () {});
 if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
 try { new MutationObserver(paint).observe(window.parent.document.documentElement, {attributes: true, attributeFilter: ['data-theme']}); } catch (err) {}
 
