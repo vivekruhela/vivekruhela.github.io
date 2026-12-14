@@ -79,6 +79,8 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
     el('rect',{x:x(yr),y:T,width:x(yr+1)-x(yr),height:B-T,fill:yr%2?'var(--bg)':'transparent'},svg);
     el('text',{x:x(yr+.5),y:B+22,'text-anchor':'middle'},svg).textContent=yr;
   }
+  // a divider at every 1 January, so a late-year point can't be mistaken for the next year
+  for(let yr=Y0;yr<=Y1;yr++)el('line',{x1:x(yr),x2:x(yr),y1:T,y2:B+8,stroke:'var(--line)'},svg);
   // y-axis = type of output, ordered by weight of evidence (no numeric scale)
   for(const k of Object.values(KINDS)){el('line',{x1:L,x2:R,y1:y(k.h),y2:y(k.h),stroke:'var(--line)'},svg);el('text',{x:L-10,y:y(k.h)+4,'text-anchor':'end'},svg).textContent=k.s}
   el('line',{x1:L,x2:R,y1:y(4.2),y2:y(4.2),stroke:'var(--nT)','stroke-dasharray':'5 5'},svg);
