@@ -1,5 +1,6 @@
 // Shared loaders so the home page, blog and search index read content the same way.
 import { getCollection } from 'astro:content';
+import { isOut } from './publish-date.mjs';
 import yaml from 'js-yaml';
 import fs from 'node:fs';
 
@@ -40,7 +41,7 @@ export async function getWork() {
 }
 
 export async function getPosts() {
-  return (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+  return (await getCollection('blog', (p) => isOut(p.data.date, p.data.draft))).sort((a, b) => +b.data.date - +a.data.date);
 }
 
 export const fmtDate = (d: Date) =>
