@@ -1,7 +1,8 @@
 // Rehype plugin: links to posts in a series that turn on by themselves once the post is out.
 //
 // In a post's Markdown, link to a part of a series as  [1.3](series:finemap/1.3).
-// - If that part is published (a post with `series: finemap`, `part: "1.3"` and no `draft: true`),
+// - If that part is published (a post with `series: finemap`, `part: "1.3"`, no `draft: true`
+//   and a date that has been reached),
 //   the link points at it: /blog/<that post>/.
 // - If it is not published yet, or it is the page you are on, the link becomes plain text.
 // - A part that is not listed in src/data/series.yaml stops the build, so typos are caught.
@@ -15,6 +16,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import yaml from 'js-yaml';
+import { isOut } from './publish-date.mjs';
 
 const BLOG = 'src/content/blog';
 
@@ -25,7 +27,7 @@ function publishedParts() {
     if (!f.endsWith('.md') || f.startsWith('_')) continue;
     const m = fs.readFileSync(path.join(BLOG, f), 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/);
     const d = m ? yaml.load(m[1]) ?? {} : {};
-    if (d.draft || !d.series || d.part == null) continue;
+    if (!isOut(d.date, d.draft) || !d.series || d.part == null) continue;
     (out[d.series] ??= {})[String(d.part)] = f.replace(/\.md$/, '').toLowerCase();
   }
   return out;
