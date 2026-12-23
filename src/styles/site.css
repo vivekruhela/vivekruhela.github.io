@@ -239,6 +239,8 @@ img{max-width:100%}
 .prose code{font:400 .88em var(--mono);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
 .prose pre{overflow-x:auto;border-radius:14px;padding:18px;font-size:14px}
 .prose pre code{border:0;padding:0;background:none}
+.prose .mermaid-figure{margin:28px 0;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow-x:auto;text-align:center}
+.prose .mermaid-figure svg{max-width:100%;height:auto}
 .prose table{border-collapse:collapse;width:100%;font-size:15px;display:block;overflow-x:auto}
 .prose th,.prose td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}
 
