@@ -1,6 +1,7 @@
 ---
 // "Get new posts by email". A plain form that posts to the newsletter service named in src/data/site.yaml
-// under "subscribe". Nothing is shown until its action address is filled in. The RSS feed works either way.
+// under "subscribe". Nothing is shown until its action address is filled in. src/scripts/subscribe.js sends it in the
+// background and says thank you here; without JavaScript the form still posts, in a new tab.
 import { site as loadSite } from '../lib/content';
 const { beta, subscribe: s } = loadSite();
 const on = !beta && s?.action;
@@ -9,14 +10,21 @@ const on = !beta && s?.action;
   <section class="subscribe" aria-labelledby="sub-h">
     <h2 id="sub-h">Get new posts by email</h2>
     <p>One email when a new post is out.</p>
-    <form action={s.action} method="post" target="_blank">
+    <form action={s.action} method="post" target="_blank" data-subscribe>
       <label for="sub-email">Your email</label>
       <div class="sub-row">
         <input id="sub-email" type="email" name={s.email_field} required autocomplete="email" placeholder="you@example.org" />
         <button type="submit">Subscribe</button>
       </div>
       {Object.entries(s.hidden ?? {}).map(([k, v]) => <input type="hidden" name={k} value={String(v ?? '')} />)}
+      <p class="sub-msg" role="alert" hidden></p>
     </form>
+    <div class="sub-thanks" role="status" tabindex="-1" hidden>
+      <strong>{s.thanks_title}</strong>
+      <p>{s.thanks}</p>
+    </div>
     <p class="sub-note">{s.note}</p>
   </section>
 )}
+
+<script src="../scripts/subscribe.js"></script>

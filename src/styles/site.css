@@ -397,6 +397,13 @@ nav.top .kbtn+.kbtn{margin-left:-10px}
 .sub-row input{flex:1 1 220px;min-width:0;font:400 16px/1.5 var(--display);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
 .sub-row input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
 .sub-row button{font:500 15px var(--display);color:var(--bg);background:var(--fg);border:0;border-radius:999px;padding:11px 22px;cursor:pointer}
+.sub-row button:disabled{opacity:.6;cursor:default}
+.subscribe .sub-msg{color:var(--fg);border-left:3px solid var(--accent);padding-left:12px;margin-top:14px}
+.sub-msg a{color:inherit;text-decoration:underline}
+.sub-thanks{margin-top:16px;padding:16px 18px;border-radius:12px;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--accent);outline:0}
+.sub-thanks strong{font-size:18px;color:var(--fg)}
+.subscribe .sub-thanks p{margin-top:4px}
+.subscribe [hidden]{display:none}
 .subscribe .sub-note{font-size:13px;margin-top:12px}
 .talk{margin-top:48px;padding-block:32px 0;scroll-margin-top:70px}
 .talk h2{font-size:28px}
