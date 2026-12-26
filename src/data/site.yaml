@@ -22,7 +22,7 @@ subscribe:
   email_field: EMAIL
   hidden: { email_address_check: "", locale: en, html_type: simple }
   thanks_title: "Thank you for signing up!"
-  thanks: "If you get a confirmation email, press the link in it to finish. It may land in your spam folder."
+  thanks: "One more step: press the button in the confirmation email I've just sent you. You're not subscribed until you do. If it isn't in your main inbox, please check your spam folder."
   note: "I can see who subscribes, and which emails are opened and clicked. Unsubscribe any time with the link in every email."
 
 # Google Search Console → Add property → URL prefix → "HTML tag" method. Paste only the content="..." value here.
