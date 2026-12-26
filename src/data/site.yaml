@@ -12,7 +12,7 @@ giscus:
   repo: vivekruhela/vivekruhela.github.io
   repo_id: R_kgDOQBOQow
   category: Announcements
-  category_id: ""
+  category_id: "DIC_kwDOQBOQo84DObum"
 
 # "Get new posts by email" form under every post and on the notebook page. The form stays hidden while action is empty.
 # action: Brevo → Contacts → Forms → your form → Share → Simple HTML, the address inside action="...".
