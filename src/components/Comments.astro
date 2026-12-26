@@ -1,0 +1,18 @@
+---
+// Discussion box at the end of a post, kept in GitHub Discussions through giscus (https://giscus.app).
+// Settings live in src/data/site.yaml under "giscus". Nothing is shown until category_id is filled in.
+// giscus.app is contacted only when the reader scrolls near the box. Commenting needs a GitHub account; reading doesn't.
+import { site as loadSite } from '../lib/content';
+const { beta, giscus: g } = loadSite();
+const on = !beta && g?.repo && g?.repo_id && g?.category_id;
+---
+{on && (
+  <section class="talk" id="discussion" aria-labelledby="talk-h">
+    <h2 id="talk-h">Discussion</h2>
+    <p>Questions, corrections and ideas are welcome. You need a free GitHub account to post.
+      For anything wider than this post, use the <a href={`https://github.com/${g.repo}/discussions`} target="_blank" rel="noopener">open discussion board ↗</a>.</p>
+    <div class="giscus" data-repo={g.repo} data-repo-id={g.repo_id} data-category={g.category} data-category-id={g.category_id}></div>
+    <noscript><p>The comment box needs JavaScript. You can read and post on the discussion board instead.</p></noscript>
+  </section>
+)}
+<script src="../scripts/comments.js"></script>

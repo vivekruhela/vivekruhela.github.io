@@ -387,3 +387,18 @@ nav.top .kbtn+.kbtn{margin-left:-10px}
 .chr-more::before{content:"";position:absolute;inset:-8px}
 .chr-more:hover,.chr-more:focus-visible{border-color:var(--accent);background:var(--accent);outline:none}
 .chr-more:hover .chr-t,.chr-more:focus-visible .chr-t{opacity:1;transform:translate(0,-50%)}
+
+/* end of a post: email sign-up and discussion */
+.subscribe{margin-top:48px;padding:clamp(20px,3vw,28px);border-radius:18px;border:1px solid var(--line);background:var(--surface)}
+.subscribe h2{font-size:22px}
+.subscribe p{margin:8px 0 0;color:var(--muted);font-size:15px}
+.subscribe label{display:block;margin:16px 0 6px;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.sub-row{display:flex;gap:10px;flex-wrap:wrap}
+.sub-row input{flex:1 1 220px;min-width:0;font:400 16px/1.5 var(--display);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.sub-row input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.sub-row button{font:500 15px var(--display);color:var(--bg);background:var(--fg);border:0;border-radius:999px;padding:11px 22px;cursor:pointer}
+.subscribe .sub-note{font-size:13px;margin-top:12px}
+.talk{margin-top:48px;padding-block:32px 0;scroll-margin-top:70px}
+.talk h2{font-size:28px}
+.talk p{margin:10px 0 24px;color:var(--muted);font-size:16px}
+.giscus,.giscus-frame{width:100%}

@@ -5,6 +5,24 @@ beta: false
 # "N views" on each notebook post. Leave empty to turn both off. See README → "View counts".
 goatcounter: vivekruhela
 
+# Discussion box under every post, kept in this repo's GitHub Discussions (https://giscus.app).
+# category_id is shown on giscus.app once Discussions is on and the giscus app is installed.
+# The box stays hidden while category_id is empty.
+giscus:
+  repo: vivekruhela/vivekruhela.github.io
+  repo_id: R_kgDOQBOQow
+  category: Announcements
+  category_id: ""
+
+# "Get new posts by email" form under every post and on the notebook page. The form stays hidden while action is empty.
+# action: Brevo → Contacts → Forms → your form → Share → Simple HTML, the address inside action="...".
+# email_field and hidden: the input names in that same code.
+subscribe:
+  action: ""
+  email_field: EMAIL
+  hidden: { email_address_check: "", locale: en, html_type: simple }
+  note: "I can see who subscribes, and which emails are opened and clicked. Unsubscribe any time with the link in every email."
+
 # Google Search Console → Add property → URL prefix → "HTML tag" method. Paste only the content="..." value here.
 google_site_verification: "aBxeux_r33yi87UfhF445ErxCPsQ_n2RlqOiRxl1kMA"
 

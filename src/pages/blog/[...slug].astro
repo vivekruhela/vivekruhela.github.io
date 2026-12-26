@@ -4,6 +4,8 @@ import Base from '../../layouts/Base.astro';
 import Nav from '../../components/Nav.astro';
 import Views from '../../components/Views.astro';
 import SeriesNav from '../../components/SeriesNav.astro';
+import Subscribe from '../../components/Subscribe.astro';
+import Comments from '../../components/Comments.astro';
 import { getPosts, getWork, POST_TYPES, KINDS, fmtDate, site as loadSite } from '../../lib/content';
 
 export async function getStaticPaths() {
@@ -39,6 +41,8 @@ const words = (post.body ?? '').split(/\s+/).length;
     <div class="prose"><Content /></div>
     {post.data.tags.length > 0 && <div class="chips" style="margin-top:40px">{post.data.tags.map((t) => <span class="chip">{t}</span>)}</div>}
     <SeriesNav post={post} place="bottom" />
+    <Subscribe />
+    {post.data.comments && <Comments />}
   </article>
 </main>
 <script src="../../scripts/popovers.js"></script>

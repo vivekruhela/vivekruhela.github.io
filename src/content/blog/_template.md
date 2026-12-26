@@ -9,6 +9,7 @@ tags: ["Alzheimer's", "eQTL"]
 # paper: 2025-06-16-a-comprehensive-targeted-panel-of-295-genes-in-m   # optional: links a work entry
 # aliases: ["old/url/path"]   # optional: old addresses that should forward here
 draft: true         # set to false (or delete) to publish
+# comments: false   # optional: hides the discussion box on this post
 # series: finemap     # optional: part of a series in src/data/series.yaml (adds previous/next links)
 # part: "1.2"         # this post's id in that series
 ---

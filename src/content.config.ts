@@ -50,6 +50,7 @@ const blog = defineCollection({
     draft: z.boolean().default(false),
     series: z.string().optional(),  // a key in src/data/series.yaml, e.g. finemap
     part: z.string().optional(),    // this post's id in that series, e.g. "1.2"
+    comments: z.boolean().default(true), // false hides the discussion box on this post
     glossary: z.boolean().optional(), // hover definitions for key terms; on by default for series posts
   }),
 });

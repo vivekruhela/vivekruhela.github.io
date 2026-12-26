@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Nav from '../../components/Nav.astro';
 import Views from '../../components/Views.astro';
+import Subscribe from '../../components/Subscribe.astro';
 import { getPosts, POST_TYPES, fmtDate, site as loadSite } from '../../lib/content';
 const site = loadSite();
 const posts = await getPosts();
@@ -26,6 +27,7 @@ const posts = await getPosts();
       ))}
       {posts.length === 0 && <p>No entries yet.</p>}
     </div>
+    <Subscribe />
   </section>
 </main>
 </Base>

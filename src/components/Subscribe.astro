@@ -1,0 +1,22 @@
+---
+// "Get new posts by email". A plain form that posts to the newsletter service named in src/data/site.yaml
+// under "subscribe". Nothing is shown until its action address is filled in. The RSS feed works either way.
+import { site as loadSite } from '../lib/content';
+const { beta, subscribe: s } = loadSite();
+const on = !beta && s?.action;
+---
+{on && (
+  <section class="subscribe" aria-labelledby="sub-h">
+    <h2 id="sub-h">Get new posts by email</h2>
+    <p>One email when a new post is out. Or follow the <a href="/rss.xml">RSS feed</a>.</p>
+    <form action={s.action} method="post" target="_blank">
+      <label for="sub-email">Your email</label>
+      <div class="sub-row">
+        <input id="sub-email" type="email" name={s.email_field} required autocomplete="email" placeholder="you@example.org" />
+        <button type="submit">Subscribe</button>
+      </div>
+      {Object.entries(s.hidden ?? {}).map(([k, v]) => <input type="hidden" name={k} value={String(v ?? '')} />)}
+    </form>
+    <p class="sub-note">{s.note}</p>
+  </section>
+)}
