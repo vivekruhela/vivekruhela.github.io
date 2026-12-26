@@ -21,8 +21,8 @@ subscribe:
   action: "https://df479024.sibforms.com/serve/MUIFAGMu8vZMG04nDlomM7eT3jsmiKVmSbpSnis4t6xtdCbHfFZJTDz1BV9hUZeDs5RlYL7Oa65Ye_R8A3ahlRDDfj1C0q60yE7tsJpo3mMpD_mfcBAlnnbJdl07wHX_PqM9Iy4Hi6WFR97BMyj49RfNqblvhPegPJ59j-RhpwzkWNCKJDTaON46hx056bTUfzV2sX5Sql8qOjx5NQ=="
   email_field: EMAIL
   hidden: { email_address_check: "", locale: en, html_type: simple }
-  thanks_title: "Thank you, you're subscribed!"
-  thanks: "The next post will come straight to your inbox."
+  thanks_title: "Thank you for signing up!"
+  thanks: "If you get a confirmation email, press the link in it to finish. It may land in your spam folder."
   note: "I can see who subscribes, and which emails are opened and clicked. Unsubscribe any time with the link in every email."
 
 # Google Search Console → Add property → URL prefix → "HTML tag" method. Paste only the content="..." value here.
