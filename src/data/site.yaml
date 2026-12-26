@@ -18,7 +18,7 @@ giscus:
 # action: Brevo → Contacts → Forms → your form → Share → Simple HTML, the address inside action="...".
 # email_field and hidden: the input names in that same code.
 subscribe:
-  action: ""
+  action: "https://df479024.sibforms.com/serve/MUIFAGMu8vZMG04nDlomM7eT3jsmiKVmSbpSnis4t6xtdCbHfFZJTDz1BV9hUZeDs5RlYL7Oa65Ye_R8A3ahlRDDfj1C0q60yE7tsJpo3mMpD_mfcBAlnnbJdl07wHX_PqM9Iy4Hi6WFR97BMyj49RfNqblvhPegPJ59j-RhpwzkWNCKJDTaON46hx056bTUfzV2sX5Sql8qOjx5NQ=="
   email_field: EMAIL
   hidden: { email_address_check: "", locale: en, html_type: simple }
   note: "I can see who subscribes, and which emails are opened and clicked. Unsubscribe any time with the link in every email."
