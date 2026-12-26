@@ -1,7 +1,8 @@
 ---
 // "Get new posts by email". A plain form that posts to the newsletter service named in src/data/site.yaml
 // under "subscribe". Nothing is shown until its action address is filled in. src/scripts/subscribe.js sends it in the
-// background and says thank you here; without JavaScript the form still posts, in a new tab.
+// background and says thank you here. If the script has not run, "get" opens the service's own sign-up page
+// in a new tab; a plain "post" would show readers its raw answer.
 import { site as loadSite } from '../lib/content';
 const { beta, subscribe: s } = loadSite();
 const on = !beta && s?.action;
@@ -10,7 +11,7 @@ const on = !beta && s?.action;
   <section class="subscribe" aria-labelledby="sub-h">
     <h2 id="sub-h">Get new posts by email</h2>
     <p>One email when a new post is out.</p>
-    <form action={s.action} method="post" target="_blank" data-subscribe>
+    <form action={s.action} method="get" target="_blank" data-subscribe>
       <label for="sub-email">Your email</label>
       <div class="sub-row">
         <input id="sub-email" type="email" name={s.email_field} required autocomplete="email" placeholder="you@example.org" />
