@@ -404,7 +404,7 @@ nav.top .kbtn+.kbtn{margin-left:-10px}
 .sub-thanks strong{font-size:18px;color:var(--fg)}
 .subscribe .sub-thanks p{margin-top:4px}
 .subscribe [hidden]{display:none}
-.subscribe .sub-note{font-size:13px;margin-top:12px}
+.subscribe .sub-note{font-size:clamp(11px,3.05vw,13px);margin-top:12px} /* shrinks a little so the note stays on one line on phones */
 .talk{margin-top:48px;padding-block:32px 0;scroll-margin-top:70px}
 .talk h2{font-size:28px}
 .talk p{margin:10px 0 24px;color:var(--muted);font-size:16px}
